@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دار بيكري | Dar Bakery</title>
+  <meta name="description" content="دار بيكري — معجنات ومخبوزات طازجة يومياً، توصيل واستلام في نطاق 5 كم." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════ HEADER ═══════════════════════════════════════ -->
+  <header id="main-header">
+    <div class="header-inner container">
+      <!-- Logo -->
+      <a href="#" class="logo" onclick="scrollToTop(event)">
+        <div class="logo-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="#C8973A" stroke="#8B5E1A" stroke-width="2"/>
+            <path d="M15 35 Q20 20 30 18 Q40 20 45 35" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M12 38 Q30 28 48 38" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="30" cy="40" rx="16" ry="5" fill="white" opacity="0.9"/>
+            <path d="M22 40 Q26 36 30 38 Q34 36 38 40" stroke="#C8973A" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-ar">دار بيكري</span>
+          <span class="logo-en">Dar Bakery</span>
+        </div>
+      </a>
+
+      <!-- Nav -->
+      <nav class="main-nav">
+        <a href="#products" onclick="smoothScroll(event,'products')">منتجاتنا</a>
+        <a href="#about" onclick="smoothScroll(event,'about')">عنا</a>
+        <a href="#contact" onclick="smoothScroll(event,'contact')">تواصل معنا</a>
+      </nav>
+
+      <!-- Header actions -->
+      <div class="header-actions">
+        <button class="btn-cart" id="cart-btn" onclick="toggleCart()" aria-label="عربة التسوق">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <button class="btn-login" id="auth-btn" onclick="openAuthModal()">
+          <i class="fa-regular fa-user"></i>
+          <span id="auth-btn-label">تسجيل الدخول</span>
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile nav -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#products" onclick="smoothScroll(event,'products');toggleMenu()">منتجاتنا</a>
+      <a href="#about" onclick="smoothScroll(event,'about');toggleMenu()">عنا</a>
+      <a href="#contact" onclick="smoothScroll(event,'contact');toggleMenu()">تواصل معنا</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════ HERO ════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content container">
+      <div class="hero-badge">طازج يومياً ✦ Fresh Daily</div>
+      <h1 class="hero-title">
+        <span class="hero-ar">لذة المخبوزات</span>
+        <span class="hero-en">A Taste of Home</span>
+      </h1>
+      <p class="hero-subtitle">
+        معجنات ومخبوزات مصنوعة بحب من بيتنا إلى بيتك<br/>
+        <small>Freshly baked with love — pickup &amp; delivery within 5 km</small>
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary" onclick="smoothScroll(event,'products')">
+          <i class="fa-solid fa-store"></i> تصفح المنتجات
+        </a>
+        <a href="https://www.instagram.com/darbakery.sa/" target="_blank" class="btn-outline">
+          <i class="fa-brands fa-instagram"></i> @darbakery.sa
+        </a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge-item"><i class="fa-solid fa-location-dot"></i> توصيل 5 كم</div>
+        <div class="badge-item"><i class="fa-solid fa-clock"></i> يومياً ٩ص–١٠م</div>
+        <div class="badge-item"><i class="fa-solid fa-heart"></i> مصنوع بالمنزل</div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ ANNOUNCEMENT BAR ════════════════════════════ -->
+  <div class="announcement-bar">
+    <div class="announcement-inner">
+      <span>🎉 طلبات التوصيل متاحة في نطاق 5 كيلومتر من موقعنا &nbsp;|&nbsp; Delivery available within 5 km radius &nbsp;|&nbsp; 📦 الاستلام متاح أيضاً &nbsp;|&nbsp; Pickup also available</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ PRODUCTS ════════════════════════════════════ -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">منتجاتنا الطازجة</p>
+        <h2 class="section-title">اكتشف تشكيلتنا</h2>
+        <p class="section-sub">كل ما يشتهيه قلبك من المخبوزات والمعجنات اللذيذة</p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="category-filter" id="category-filter">
+        <button class="cat-btn active" data-cat="all" onclick="filterProducts('all',this)">الكل</button>
+        <button class="cat-btn" data-cat="bread" onclick="filterProducts('bread',this)">خبز</button>
+        <button class="cat-btn" data-cat="pastry" onclick="filterProducts('pastry',this)">معجنات</button>
+        <button class="cat-btn" data-cat="cake" onclick="filterProducts('cake',this)">كيك</button>
+        <button class="cat-btn" data-cat="cookies" onclick="filterProducts('cookies',this)">بسكويت</button>
+        <button class="cat-btn" data-cat="special" onclick="filterProducts('special',this)">مميز</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ ABOUT ════════════════════════════════════════ -->
+  <section class="about-section" id="about">
+    <div class="container about-inner">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="دار بيكري" loading="lazy" />
+        <div class="about-img-badge">
+          <i class="fa-brands fa-instagram"></i>
+          <span>@darbakery.sa</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-tag">قصتنا</p>
+        <h2 class="section-title">من بيتنا إلى بيتك</h2>
+        <p>نحن دار بيكري، مخبز منزلي متخصص في إعداد أشهى المخبوزات والمعجنات الطازجة يومياً بأيدٍ ماهرة وحب حقيقي. كل قطعة نصنعها تحمل عطر الحنين وطعم البيت.</p>
+        <p>نقدم خدمة التوصيل في نطاق 5 كيلومترات من موقعنا، مع إمكانية الاستلام المباشر في أي وقت خلال ساعات العمل.</p>
+        <div class="about-stats">
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">طبيعي</span></div>
+          <div class="stat"><span class="stat-num">يومي</span><span class="stat-label">طازج</span></div>
+          <div class="stat"><span class="stat-num">5 كم</span><span class="stat-label">نطاق التوصيل</span></div>
+        </div>
+        <a href="https://www.instagram.com/darbakery.sa/" target="_blank" class="btn-primary">
+          <i class="fa-brands fa-instagram"></i> تابعنا على إنستغرام
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ CONTACT ══════════════════════════════════════ -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header light">
+        <p class="section-tag">تواصل معنا</p>
+        <h2 class="section-title">نحن هنا لخدمتك</h2>
+      </div>
+      <div class="contact-cards">
+        <a href="https://www.instagram.com/darbakery.sa/" target="_blank" class="contact-card">
+          <i class="fa-brands fa-instagram"></i>
+          <span>@darbakery.sa</span>
+        </a>
+        <a href="https://wa.me/966" class="contact-card" id="whatsapp-link">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>واتساب</span>
+        </a>
+        <div class="contact-card">
+          <i class="fa-solid fa-clock"></i>
+          <span>٩ صباحاً – ١٠ مساءً</span>
+        </div>
+        <div class="contact-card">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>RUKA6487</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FOOTER ══════════════════════════════════════ -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <div class="logo-icon small">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="#C8973A" stroke="#8B5E1A" stroke-width="2"/>
+            <path d="M15 35 Q20 20 30 18 Q40 20 45 35" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M12 38 Q30 28 48 38" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="30" cy="40" rx="16" ry="5" fill="white" opacity="0.9"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-ar">دار بيكري</span>
+          <span class="logo-en" style="display:block;font-size:0.75rem;opacity:0.6">Dar Bakery</span>
+        </div>
+      </div>
+      <p class="footer-copy">© 2025 دار بيكري. جميع الحقوق محفوظة.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/darbakery.sa/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/966" id="footer-wa" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════ CART SIDEBAR ════════════════════════════════ -->
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> سلة التسوق</h3>
+      <button onclick="toggleCart()" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- Populated by JS -->
+    </div>
+    <div class="cart-empty" id="cart-empty">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <p>سلتك فارغة</p>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">
+        <span>الإجمالي</span>
+        <span id="cart-total-price">٠ ريال</span>
+      </div>
+      <button class="btn-primary full-width" onclick="proceedToCheckout()">
+        <i class="fa-solid fa-arrow-left"></i> إتمام الطلب
+      </button>
+    </div>
+  </aside>
+  <div class="overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+  <!-- ═══════════════════════════════════════ AUTH MODAL ══════════════════════════════════ -->
+  <div class="modal-overlay" id="auth-overlay" onclick="closeAuthModal(event)">
+    <div class="modal auth-modal" id="auth-modal">
+      <button class="modal-close" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+
+      <!-- Step 1: Phone -->
+      <div class="auth-step" id="auth-step-phone">
+        <div class="modal-logo">
+          <svg viewBox="0 0 60 60" fill="none" width="56" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="#C8973A"/>
+            <path d="M15 35 Q20 20 30 18 Q40 20 45 35" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="30" cy="40" rx="16" ry="5" fill="white" opacity="0.9"/>
+          </svg>
+        </div>
+        <h2>أهلاً بك في دار بيكري</h2>
+        <p class="modal-sub">أدخل رقم جوالك السعودي للمتابعة</p>
+        <div class="phone-input-group">
+          <span class="phone-prefix"><img src="https://flagcdn.com/w20/sa.png" alt="SA"/> +966</span>
+          <input type="tel" id="phone-input" placeholder="5XXXXXXXX" maxlength="9" pattern="5[0-9]{8}" inputmode="numeric" onkeydown="handlePhoneKey(event)" />
+        </div>
+        <p class="input-hint">مثال: 512345678</p>
+        <button class="btn-primary full-width" onclick="sendOTP()">
+          <i class="fa-solid fa-paper-plane"></i> إرسال رمز التحقق
+        </button>
+        <p class="auth-terms">بالمتابعة توافق على <a href="#">شروط الاستخدام</a> و<a href="#">سياسة الخصوصية</a></p>
+      </div>
+
+      <!-- Step 2: OTP -->
+      <div class="auth-step hidden" id="auth-step-otp">
+        <div class="otp-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h2>رمز التحقق</h2>
+        <p class="modal-sub">تم إرسال رمز مكون من 4 أرقام إلى<br/><strong id="otp-phone-display"></strong></p>
+        <div class="otp-inputs" id="otp-inputs">
+          <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" onkeyup="otpKeyUp(this,0)" />
+          <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" onkeyup="otpKeyUp(this,1)" />
+          <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" onkeyup="otpKeyUp(this,2)" />
+          <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" onkeyup="otpKeyUp(this,3)" />
+        </div>
+        <p class="otp-demo-hint">💡 رمز التجربة: <strong>1234</strong></p>
+        <button class="btn-primary full-width" onclick="verifyOTP()">
+          <i class="fa-solid fa-check"></i> تحقق
+        </button>
+        <button class="btn-link" onclick="backToPhone()">← تغيير رقم الجوال</button>
+        <div class="resend-timer" id="resend-timer">إعادة الإرسال بعد <span id="countdown">60</span>ث</div>
+        <button class="btn-link hidden" id="resend-btn" onclick="resendOTP()">إعادة إرسال الرمز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ CHECKOUT MODAL ══════════════════════════════ -->
+  <div class="modal-overlay" id="checkout-overlay" onclick="closeCheckout(event)">
+    <div class="modal checkout-modal" id="checkout-modal">
+      <button class="modal-close" onclick="closeCheckout()"><i class="fa-solid fa-xmark"></i></button>
+      <h2><i class="fa-solid fa-bag-shopping"></i> إتمام الطلب</h2>
+
+      <!-- Steps indicator -->
+      <div class="checkout-steps">
+        <div class="step active" id="cs-1"><span>١</span> طريقة الاستلام</div>
+        <div class="step-arrow"><i class="fa-solid fa-chevron-left"></i></div>
+        <div class="step" id="cs-2"><span>٢</span> بياناتك</div>
+        <div class="step-arrow"><i class="fa-solid fa-chevron-left"></i></div>
+        <div class="step" id="cs-3"><span>٣</span> تأكيد الطلب</div>
+      </div>
+
+      <!-- STEP 1: Delivery method -->
+      <div class="checkout-step" id="checkout-step-1">
+        <h3>اختر طريقة الاستلام</h3>
+        <div class="delivery-options">
+          <label class="delivery-option" id="opt-pickup">
+            <input type="radio" name="delivery" value="pickup" checked onchange="selectDelivery('pickup')" />
+            <div class="option-card">
+              <i class="fa-solid fa-store"></i>
+              <strong>استلام شخصي</strong>
+              <small>استلم طلبك من عندنا مجاناً</small>
+              <span class="option-price free">مجاني</span>
+            </div>
+          </label>
+          <label class="delivery-option" id="opt-delivery">
+            <input type="radio" name="delivery" value="delivery" onchange="selectDelivery('delivery')" />
+            <div class="option-card">
+              <i class="fa-solid fa-motorcycle"></i>
+              <strong>توصيل للمنزل</strong>
+              <small>يتوفر للعناوين ضمن 5 كم فقط</small>
+              <span class="option-price" id="delivery-fee-display">15 ريال</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Delivery location check -->
+        <div class="location-check" id="location-check" style="display:none">
+          <div class="location-status" id="location-status">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            <span>يرجى السماح بتحديد موقعك للتحقق من التوصيل</span>
+          </div>
+          <button class="btn-secondary" id="locate-btn" onclick="checkDeliveryRange()">
+            <i class="fa-solid fa-location-arrow"></i> تحديد موقعي
+          </button>
+          <p class="location-note">نحتاج موقعك فقط للتحقق من نطاق التوصيل (5 كم)</p>
+        </div>
+
+        <button class="btn-primary full-width mt-2" id="delivery-next-btn" onclick="nextCheckoutStep()">
+          التالي <i class="fa-solid fa-arrow-left"></i>
+        </button>
+      </div>
+
+      <!-- STEP 2: Customer info -->
+      <div class="checkout-step hidden" id="checkout-step-2">
+        <h3>بياناتك</h3>
+        <div class="form-group">
+          <label>الاسم الكامل <span class="req">*</span></label>
+          <input type="text" id="cust-name" placeholder="محمد عبدالله" />
+        </div>
+        <div class="form-group" id="address-group" style="display:none">
+          <label>العنوان الوطني / وصف العنوان <span class="req">*</span></label>
+          <textarea id="cust-address" placeholder="اكتب عنوانك التفصيلي أو العنوان الوطني..." rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>ملاحظات إضافية</label>
+          <textarea id="cust-notes" placeholder="أي طلبات خاصة؟" rows="2"></textarea>
+        </div>
+        <div class="step-btns">
+          <button class="btn-outline" onclick="prevCheckoutStep()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+          <button class="btn-primary" onclick="nextCheckoutStep()">التالي <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Order summary + confirm -->
+      <div class="checkout-step hidden" id="checkout-step-3">
+        <h3>ملخص الطلب</h3>
+        <div class="order-summary" id="order-summary">
+          <!-- Populated by JS -->
+        </div>
+        <div class="order-total-row">
+          <span>المجموع الفرعي</span>
+          <span id="summary-subtotal">٠ ريال</span>
+        </div>
+        <div class="order-total-row" id="delivery-fee-row" style="display:none">
+          <span>رسوم التوصيل</span>
+          <span id="summary-delivery">١٥ ريال</span>
+        </div>
+        <div class="order-total-row total">
+          <span>الإجمالي</span>
+          <span id="summary-total">٠ ريال</span>
+        </div>
+        <div class="payment-note">
+          <i class="fa-solid fa-money-bill-wave"></i>
+          الدفع نقداً عند الاستلام / التوصيل
+        </div>
+        <div class="step-btns">
+          <button class="btn-outline" onclick="prevCheckoutStep()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+          <button class="btn-primary" onclick="placeOrder()" id="place-order-btn">
+            <i class="fa-brands fa-whatsapp"></i> تأكيد عبر واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SUCCESS TOAST ════════════════════════════════ -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-check-circle"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ═══════════════════════════════════════ PRODUCT MODAL ════════════════════════════════ -->
+  <div class="modal-overlay" id="product-overlay" onclick="closeProductModal(event)">
+    <div class="modal product-modal" id="product-modal">
+      <button class="modal-close" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="product-modal-inner" id="product-modal-inner">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
