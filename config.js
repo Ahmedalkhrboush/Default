@@ -25,148 +25,139 @@ const BAKERY_CONFIG = {
 };
 
 /* ─── المنتجات ──────────────────────────────────────────────
-   الحقول:
-     id        – معرّف فريد
-     name      – اسم المنتج بالعربية
-     desc      – وصف قصير بالعربية
-     price     – السعر (ريال)
-     category  – 'bread' | 'pastry' | 'cake' | 'cookies' | 'special'
-     image     – رابط صورة المنتج (استبدله بصورك الخاصة)
-     badge     – اختياري: 'جديد' | 'رائج' | 'مميز'
-     available – true/false
-     tags      – مصفوفة من الوسوم (تظهر في تفاصيل المنتج)
+   الفئات: 'sweet' | 'savory' | 'special'
 ─────────────────────────────────────────────────────────── */
 const PRODUCTS = [
   {
-    id: 'sourdough',
-    name: 'خبز العجين المخمر',
-    desc: 'خبز مخمر طازج مصنوع بعناية، قشرة مقرمشة وداخل طري اللمسة الكلاسيكية في كل شريحة.',
-    price: 25,
-    category: 'bread',
-    image: 'https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=500&q=80',
+    id: 'croissant_butter',
+    name: 'كرواسان زبدة',
+    desc: 'الكرواسان الكلاسيكي بالزبدة الطازجة، طبقات هشة وذهبية اللون.',
+    price: 12,
+    category: 'sweet',
+    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80',
     badge: 'مميز',
     available: true,
-    tags: ['طازج', 'يومي', 'بدون مواد حافظة']
+    tags: ['زبدة طازجة', 'كلاسيكي', 'هش']
   },
   {
-    id: 'croissant',
-    name: 'كرواسان زبدة',
-    desc: 'كرواسان فرنسي أصيل بالزبدة الطازجة، طبقات هشة وريحة تجنن.',
-    price: 12,
-    category: 'pastry',
-    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80',
+    id: 'croissant_nutella',
+    name: 'كرواسان نوتيلا',
+    desc: 'كرواسان محشو بالنوتيلا الكريمية وملوّح بالبندق المطحون من الخارج.',
+    price: 16,
+    category: 'sweet',
+    image: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500&q=80',
     badge: 'رائج',
     available: true,
-    tags: ['زبدة طازجة', 'هش', 'فطور']
+    tags: ['نوتيلا', 'بندق', 'حلو']
   },
   {
-    id: 'cinnamon_roll',
-    name: 'رول القرفة',
-    desc: 'رول القرفة الكلاسيكي مع صوص الكريم تشيز، حلو ومبهج.',
+    id: 'croissant_almond',
+    name: 'كرواسان اللوز',
+    desc: 'كرواسان مملوء بكريمة اللوز الفرنسية ومغطى بشرائح اللوز المحمصة.',
     price: 18,
-    category: 'pastry',
-    image: 'https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=500&q=80',
+    category: 'sweet',
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80',
     badge: 'جديد',
     available: true,
-    tags: ['قرفة', 'كريم تشيز', 'دافئ']
+    tags: ['لوز محمص', 'كريمة فرنسية', 'مميز']
   },
   {
-    id: 'choc_cake',
-    name: 'كيك الشوكولاته',
-    desc: 'كيك شوكولاته فاخر بالشوكولاتة الداكنة، رطب وغني وطازج يومياً.',
-    price: 85,
-    category: 'cake',
+    id: 'croissant_strawberry',
+    name: 'كرواسان الفراولة',
+    desc: 'كرواسان بكريمة الفانيليا وتوبينج الفراولة الطازجة، حلو ومنعش.',
+    price: 17,
+    category: 'sweet',
+    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80',
+    badge: null,
+    available: true,
+    tags: ['فراولة طازجة', 'فانيليا', 'منعش']
+  },
+  {
+    id: 'croissant_choc',
+    name: 'كرواسان الشوكولاته',
+    desc: 'كرواسان بالشوكولاتة الداكنة الذائبة، هش من الخارج وناعم من الداخل.',
+    price: 15,
+    category: 'sweet',
     image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80',
     badge: null,
     available: true,
-    tags: ['شوكولاتة داكنة', 'طازج', 'كامل']
+    tags: ['شوكولاتة داكنة', 'ناعم', 'طازج']
   },
   {
-    id: 'date_maamoul',
-    name: 'معمول التمر',
-    desc: 'معمول محشو بالتمر العجوة الفاخر، حلواني منزلي بوصفة أصيلة.',
-    price: 35,
-    category: 'cookies',
-    image: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=500&q=80',
+    id: 'croissant_honey_walnut',
+    name: 'كرواسان العسل والجوز',
+    desc: 'كرواسان مصبوب بالعسل الطبيعي ومرشوش بالجوز المطحون، طعم أصيل.',
+    price: 19,
+    category: 'sweet',
+    image: 'https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=500&q=80',
     badge: 'مميز',
     available: true,
-    tags: ['تمر عجوة', 'منزلي', 'أصيل']
+    tags: ['عسل طبيعي', 'جوز', 'أصيل']
   },
   {
-    id: 'cheese_bread',
-    name: 'خبز الجبن',
-    desc: 'أرغفة خبز طرية محشوة بالجبن المذاب، مثالية للفطور.',
-    price: 20,
-    category: 'bread',
+    id: 'croissant_cheese',
+    name: 'كرواسان الجبنة',
+    desc: 'كرواسان محشو بمزيج من الجبن المذاب، مالح ولذيذ، مثالي للفطور.',
+    price: 14,
+    category: 'savory',
     image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=500&q=80',
+    badge: 'رائج',
+    available: true,
+    tags: ['جبنة مذابة', 'فطور', 'مالح']
+  },
+  {
+    id: 'croissant_zaatar',
+    name: 'كرواسان الزعتر',
+    desc: 'كرواسان مدهون بزيت الزيتون ومرشوش بمزيج الزعتر الطازج.',
+    price: 13,
+    category: 'savory',
+    image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=500&q=80',
     badge: null,
     available: true,
-    tags: ['جبن', 'فطور', 'طازج']
+    tags: ['زعتر', 'زيت زيتون', 'صحي']
   },
   {
-    id: 'baklava',
-    name: 'بقلاوة منزلية',
-    desc: 'بقلاوة بالفستق الحلبي والقطر الطازج، تتشابك أطباقها في فم متذوق.',
-    price: 55,
+    id: 'croissant_egg_cheese',
+    name: 'كرواسان البيض والجبنة',
+    desc: 'كرواسان محشو بالبيض المخفوق والجبنة الذائبة، وجبة فطور كاملة.',
+    price: 20,
+    category: 'savory',
+    image: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=500&q=80',
+    badge: 'جديد',
+    available: true,
+    tags: ['بيض', 'جبنة', 'فطور متكامل']
+  },
+  {
+    id: 'croissant_chicken',
+    name: 'كرواسان الدجاج',
+    desc: 'كرواسان محشو بقطع الدجاج المتبّل مع صوص الثوم الكريمي.',
+    price: 22,
+    category: 'savory',
+    image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&q=80',
+    badge: null,
+    available: true,
+    tags: ['دجاج متبّل', 'صوص ثوم', 'وجبة']
+  },
+  {
+    id: 'croissant_spinach_cheese',
+    name: 'كرواسان السبانخ والجبنة',
+    desc: 'كرواسان محشو بالسبانخ الطازجة والجبن الأبيض، خفيف ومغذٍّ.',
+    price: 18,
+    category: 'savory',
+    image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=80',
+    badge: null,
+    available: true,
+    tags: ['سبانخ', 'جبن أبيض', 'صحي']
+  },
+  {
+    id: 'croissant_box',
+    name: 'صندوق كرواسان مشكّل',
+    desc: 'صندوق يحتوي على ٦ قطع كرواسان مشكّلة من تشكيلتنا الحلوة والمالحة.',
+    price: 85,
     category: 'special',
     image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?w=500&q=80',
     badge: 'مميز',
     available: true,
-    tags: ['فستق حلبي', 'قطر طازج', 'تقليدي']
-  },
-  {
-    id: 'strawberry_cake',
-    name: 'كيك الفراولة',
-    desc: 'إسفنجة ناعمة مع كريمة خفيفة وشرائح فراولة طازجة.',
-    price: 95,
-    category: 'cake',
-    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80',
-    badge: 'جديد',
-    available: true,
-    tags: ['فراولة طازجة', 'كريمة', 'طلبات مسبقة']
-  },
-  {
-    id: 'oat_cookies',
-    name: 'بسكويت الشوفان',
-    desc: 'بسكويت شوفان بزبيب والشوكولاتة، خفيف وشهي، ١٢ قطعة في العبوة.',
-    price: 28,
-    category: 'cookies',
-    image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&q=80',
-    badge: null,
-    available: true,
-    tags: ['شوفان', 'شوكولاتة', 'زبيب', '١٢ قطعة']
-  },
-  {
-    id: 'pain_au_chocolat',
-    name: 'بان أو شوكولا',
-    desc: 'كرواسان محشو بالشوكولاتة الداكنة الفاخرة، هش من الخارج وذائب من الداخل.',
-    price: 14,
-    category: 'pastry',
-    image: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500&q=80',
-    badge: null,
-    available: true,
-    tags: ['شوكولاتة', 'هش', 'مخبوز']
-  },
-  {
-    id: 'saudi_bread',
-    name: 'خبز الحوّة (سعودي)',
-    desc: 'خبز طابق منفوخ طازج بكل ربطة، ١٠ أرغفة، مثالي للوجبات.',
-    price: 10,
-    category: 'bread',
-    image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=500&q=80',
-    badge: null,
-    available: true,
-    tags: ['سعودي', 'طازج', 'يومي', '١٠ أرغفة']
-  },
-  {
-    id: 'luqaimat',
-    name: 'لقيمات بالعسل',
-    desc: 'لقيمات ذهبية ومقرمشة بالعسل والسمسم، الحلوى الخليجية الأصيلة.',
-    price: 22,
-    category: 'special',
-    image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=80',
-    badge: 'رائج',
-    available: true,
-    tags: ['عسل', 'سمسم', 'خليجي', 'مقرمش']
+    tags: ['٦ قطع', 'مشكّل', 'هدية', 'طلبات مسبقة']
   }
 ];
