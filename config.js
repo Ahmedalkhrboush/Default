@@ -1,50 +1,45 @@
 /* ═══════════════════════════════════════════════════════════
-   DAR BAKERY — config.js
-   Customize your bakery settings, products, and location here
+   دار بيكري — config.js
+   عدّل إعدادات المخبز والمنتجات والموقع من هنا
 ═══════════════════════════════════════════════════════════ */
 
 const BAKERY_CONFIG = {
   name: 'دار بيكري',
-  nameEn: 'Dar Bakery',
   instagram: 'https://www.instagram.com/darbakery.sa/',
   // ─────────────────────────────────────────────────────────
-  // IMPORTANT: Update these coordinates to match your exact
-  // location. You can find them by:
-  //   1. Opening address.gov.sa and searching RUKA6487
-  //   2. Opening Google Maps, right-clicking your location
-  //      and selecting "What's here?" — copy the lat/lng
+  // مهم: حدّث الإحداثيات أدناه بموقعك الفعلي
+  //   ١. افتح address.gov.sa وابحث عن RUKA6487
+  //   ٢. أو افتح خرائط قوقل، انقر على موقعك بزر الفأرة الأيمن
+  //      واختر "ما هذا المكان؟" ثم انسخ خط العرض/الطول
   // ─────────────────────────────────────────────────────────
   location: {
     shortAddress: 'RUKA6487',
-    lat: 24.7136,   // ← Update with your exact latitude
-    lng: 46.6753,   // ← Update with your exact longitude
-    radiusKm: 5     // Delivery radius in kilometres
+    lat: 24.7136,   // ← حدّث بخط العرض الفعلي
+    lng: 46.6753,   // ← حدّث بخط الطول الفعلي
+    radiusKm: 5     // نطاق التوصيل بالكيلومتر
   },
-  workingHours: { open: 9, close: 22 }, // 9 AM – 10 PM
-  deliveryFee: 15,  // SAR
-  whatsappNumber: '966',  // ← Replace with your full number e.g. 966512345678
-  currency: 'ريال',
-  currencyEn: 'SAR'
+  workingHours: { open: 9, close: 22 }, // ٩ صباحاً – ١٠ مساءً
+  deliveryFee: 15,  // ريال سعودي
+  whatsappNumber: '966',  // ← ضع رقمك الكامل مثل 966512345678
+  currency: 'ريال'
 };
 
-/* ─── Products ─────────────────────────────────────────────
-   Fields:
-     id       – unique string
-     name     – Arabic product name
-     nameEn   – English name (optional)
-     desc     – short description (Arabic)
-     price    – number (SAR)
-     category – 'bread' | 'pastry' | 'cake' | 'cookies' | 'special'
-     image    – URL to product image (Unsplash shown; replace with your own photos)
-     badge    – optional: 'new' | 'hot' | 'مميز'
+/* ─── المنتجات ──────────────────────────────────────────────
+   الحقول:
+     id        – معرّف فريد
+     name      – اسم المنتج بالعربية
+     desc      – وصف قصير بالعربية
+     price     – السعر (ريال)
+     category  – 'bread' | 'pastry' | 'cake' | 'cookies' | 'special'
+     image     – رابط صورة المنتج (استبدله بصورك الخاصة)
+     badge     – اختياري: 'جديد' | 'رائج' | 'مميز'
      available – true/false
-     tags     – array of strings (shown as meta chips in product detail)
+     tags      – مصفوفة من الوسوم (تظهر في تفاصيل المنتج)
 ─────────────────────────────────────────────────────────── */
 const PRODUCTS = [
   {
     id: 'sourdough',
     name: 'خبز العجين المخمر',
-    nameEn: 'Sourdough Bread',
     desc: 'خبز مخمر طازج مصنوع بعناية، قشرة مقرمشة وداخل طري اللمسة الكلاسيكية في كل شريحة.',
     price: 25,
     category: 'bread',
@@ -56,31 +51,28 @@ const PRODUCTS = [
   {
     id: 'croissant',
     name: 'كرواسان زبدة',
-    nameEn: 'Butter Croissant',
     desc: 'كرواسان فرنسي أصيل بالزبدة الطازجة، طبقات هشة وريحة تجنن.',
     price: 12,
     category: 'pastry',
     image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80',
-    badge: 'hot',
+    badge: 'رائج',
     available: true,
-    tags: ['زبدة طازجة', 'فرنسي', 'هش']
+    tags: ['زبدة طازجة', 'هش', 'فطور']
   },
   {
     id: 'cinnamon_roll',
     name: 'رول القرفة',
-    nameEn: 'Cinnamon Roll',
     desc: 'رول القرفة الكلاسيكي مع صوص الكريم تشيز، حلو ومبهج.',
     price: 18,
     category: 'pastry',
     image: 'https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=500&q=80',
-    badge: 'new',
+    badge: 'جديد',
     available: true,
     tags: ['قرفة', 'كريم تشيز', 'دافئ']
   },
   {
     id: 'choc_cake',
     name: 'كيك الشوكولاته',
-    nameEn: 'Chocolate Cake',
     desc: 'كيك شوكولاته فاخر بالشوكولاتة الداكنة، رطب وغني وطازج يومياً.',
     price: 85,
     category: 'cake',
@@ -92,7 +84,6 @@ const PRODUCTS = [
   {
     id: 'date_maamoul',
     name: 'معمول التمر',
-    nameEn: 'Date Maamoul',
     desc: 'معمول محشو بالتمر العجوة الفاخر، حلواني منزلي بوصفة أصيلة.',
     price: 35,
     category: 'cookies',
@@ -104,7 +95,6 @@ const PRODUCTS = [
   {
     id: 'cheese_bread',
     name: 'خبز الجبن',
-    nameEn: 'Cheese Bread',
     desc: 'أرغفة خبز طرية محشوة بالجبن المذاب، مثالية للفطور.',
     price: 20,
     category: 'bread',
@@ -116,7 +106,6 @@ const PRODUCTS = [
   {
     id: 'baklava',
     name: 'بقلاوة منزلية',
-    nameEn: 'Homemade Baklava',
     desc: 'بقلاوة بالفستق الحلبي والقطر الطازج، تتشابك أطباقها في فم متذوق.',
     price: 55,
     category: 'special',
@@ -128,19 +117,17 @@ const PRODUCTS = [
   {
     id: 'strawberry_cake',
     name: 'كيك الفراولة',
-    nameEn: 'Strawberry Cake',
     desc: 'إسفنجة ناعمة مع كريمة خفيفة وشرائح فراولة طازجة.',
     price: 95,
     category: 'cake',
     image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80',
-    badge: 'new',
+    badge: 'جديد',
     available: true,
     tags: ['فراولة طازجة', 'كريمة', 'طلبات مسبقة']
   },
   {
     id: 'oat_cookies',
     name: 'بسكويت الشوفان',
-    nameEn: 'Oat Cookies',
     desc: 'بسكويت شوفان بزبيب والشوكولاتة، خفيف وشهي، ١٢ قطعة في العبوة.',
     price: 28,
     category: 'cookies',
@@ -152,19 +139,17 @@ const PRODUCTS = [
   {
     id: 'pain_au_chocolat',
     name: 'بان أو شوكولا',
-    nameEn: 'Pain au Chocolat',
     desc: 'كرواسان محشو بالشوكولاتة الداكنة الفاخرة، هش من الخارج وذائب من الداخل.',
     price: 14,
     category: 'pastry',
     image: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500&q=80',
     badge: null,
     available: true,
-    tags: ['شوكولاتة', 'فرنسي', 'هش']
+    tags: ['شوكولاتة', 'هش', 'مخبوز']
   },
   {
     id: 'saudi_bread',
     name: 'خبز الحوّة (سعودي)',
-    nameEn: 'Saudi Hawa Bread',
     desc: 'خبز طابق منفوخ طازج بكل ربطة، ١٠ أرغفة، مثالي للوجبات.',
     price: 10,
     category: 'bread',
@@ -176,12 +161,11 @@ const PRODUCTS = [
   {
     id: 'luqaimat',
     name: 'لقيمات بالعسل',
-    nameEn: 'Luqaimat',
     desc: 'لقيمات ذهبية ومقرمشة بالعسل والسمسم، الحلوى الخليجية الأصيلة.',
     price: 22,
     category: 'special',
     image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=80',
-    badge: 'hot',
+    badge: 'رائج',
     available: true,
     tags: ['عسل', 'سمسم', 'خليجي', 'مقرمش']
   }

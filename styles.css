@@ -22,7 +22,7 @@
   --radius:     14px;
   --radius-lg:  20px;
   --radius-xl:  28px;
-  --font-ar:    'Cairo', sans-serif;
+  --font:       'Cairo', sans-serif;
   --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
 }
 
@@ -30,7 +30,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: var(--font-ar);
+  font-family: var(--font);
   background: var(--bg);
   color: var(--text-dark);
   direction: rtl;
@@ -39,8 +39,8 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { text-decoration: none; color: inherit; }
-button { font-family: var(--font-ar); cursor: pointer; border: none; background: none; }
-input, textarea { font-family: var(--font-ar); outline: none; border: none; background: none; }
+button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+input, textarea { font-family: var(--font); outline: none; border: none; background: none; }
 ul { list-style: none; }
 
 /* ── Utilities ──────────────────────────────────────────── */
@@ -246,18 +246,11 @@ ul { list-style: none; }
   margin-bottom: 20px;
 }
 .hero-ar {
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
   font-weight: 900;
   line-height: 1.1;
   color: white;
   text-shadow: 0 4px 24px rgba(0,0,0,0.4);
-}
-.hero-en {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  color: var(--gold-light);
-  font-style: italic;
-  margin-top: 4px;
 }
 .hero-subtitle {
   font-size: 1.05rem;

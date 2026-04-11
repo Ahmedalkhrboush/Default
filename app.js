@@ -55,8 +55,9 @@ function renderProducts(filter) {
 }
 
 function productCardHTML(p) {
+  const badgeClass = p.badge === 'جديد' ? 'new' : p.badge === 'رائج' ? 'hot' : '';
   const badge = p.badge
-    ? `<span class="product-badge ${p.badge === 'new' ? 'new' : p.badge === 'hot' ? 'hot' : ''}">${p.badge}</span>`
+    ? `<span class="product-badge ${badgeClass}">${p.badge}</span>`
     : '';
   return `
     <div class="product-card" onclick="openProductModal('${p.id}')">
@@ -100,7 +101,6 @@ function productModalHTML(p) {
     <img src="${p.image}" alt="${p.name}" class="product-modal-img" />
     <div class="product-modal-body">
       <div class="product-modal-title">${p.name}</div>
-      ${p.nameEn ? `<div style="color:var(--text-light);font-size:0.85rem;margin-bottom:8px">${p.nameEn}</div>` : ''}
       <div class="product-modal-desc">${p.desc}</div>
       <div class="product-modal-meta">${tags}</div>
       <div class="product-modal-footer">
